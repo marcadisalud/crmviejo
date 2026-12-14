@@ -1,0 +1,110 @@
+{
+    "tipo_baja.php":  {
+                          "table":  "tipo_baja",
+                          "name":  "tipbaj_nombre",
+                          "id":  "pk_tipo_baja",
+                          "deleted":  ""
+                      },
+    "paises.php":  {
+                       "table":  "pais",
+                       "name":  "pai_nombre",
+                       "id":  "pk_pais",
+                       "deleted":  "pai_borrado"
+                   },
+    "estadosseguimiento.php":  {
+                                   "table":  "estadoseguimiento",
+                                   "name":  "estseg_nombre",
+                                   "id":  "pk_estadoseguimiento",
+                                   "deleted":  "estseg_borrado"
+                               },
+    "meses.php":  {
+                      "table":  "mes",
+                      "name":  "mes_nombre",
+                      "id":  "pk_mes",
+                      "deleted":  ""
+                  },
+    "estados_contactos.php":  {
+                                  "table":  "estadocontacto",
+                                  "name":  "estcon_nombre",
+                                  "id":  "pk_estadocontacto",
+                                  "deleted":  "estcon_borrado"
+                              },
+    "motivoscancelacion.php":  {
+                                   "table":  "motivocancelacion",
+                                   "name":  "mot_nombre",
+                                   "id":  "pk_motivocancelacion",
+                                   "deleted":  ""
+                               },
+    "formaspago.php":  {
+                           "table":  "formapago",
+                           "name":  "form_nombre",
+                           "id":  "pk_formapago",
+                           "deleted":  "form_borrado"
+                       },
+    "tipos_elementos.php":  {
+                                "table":  "tipo_elemento",
+                                "name":  "tipele_nombre",
+                                "id":  "pk_tipo_elemento",
+                                "deleted":  ""
+                            },
+    "diassemana.php":  {
+                           "table":  "diasemana",
+                           "name":  "dia_nombre",
+                           "id":  "pk_diasemana",
+                           "deleted":  ""
+                       },
+    "financianciones.php":  {
+                                "table":  "financiacion",
+                                "name":  "fina_nombre",
+                                "id":  "pk_financiacion",
+                                "deleted":  ""
+                            },
+    "tipos_incidencia.php":  {
+                                 "table":  "tipo_incidencia",
+                                 "name":  "tipinc_nombre",
+                                 "id":  "pk_tipo_incidencia",
+                                 "deleted":  "tipinc_borrado"
+                             },
+    "tipo_contratos.php":  {
+                               "table":  "tipo_contrato",
+                               "name":  "tipcon_nombre",
+                               "id":  "pk_tipo_contrato",
+                               "deleted":  ""
+                           },
+    "tipo_maquinas.php":  {
+                              "table":  "tipo_maquina",
+                              "name":  "tipmaq_nombre",
+                              "id":  "pk_tipo_maquina",
+                              "deleted":  "tipmaq_borrado"
+                          },
+    "tipo_suministros.php":  {
+                                 "table":  "tipo_suministro",
+                                 "name":  "tipsum_nombre",
+                                 "id":  "pk_tipo_suministro",
+                                 "deleted":  "tipsum_borrado"
+                             },
+    "canales.php":  {
+                        "table":  "canal",
+                        "name":  "can_nombre",
+                        "id":  "pk_canal",
+                        "deleted":  "can_borrado"
+                    },
+    "temas.php":  {
+                      "table":  "tematicket",
+                      "name":  "tem_nombre",
+                      "id":  "pk_tematicket",
+                      "deleted":  "tem_borrado"
+                  },
+    "departamentos.php":  {
+                              "table":  "departamento",
+                              "name":  "dep_nombre",
+                              "id":  "pk_departamento",
+                              "deleted":  "dep_borrado"
+                          },
+    "tipos_material.php":  {
+                               "table":  "tipo_materialcorporativo",
+                               "name":  "tipmat_nombre",
+                               "id":  "pk_tipo_materialcorporativo",
+                               "deleted":  ""
+                           }
+}
