@@ -6,14 +6,14 @@ import type { RowDataPacket } from "mysql2";
 
 type User = { id: number; name: string; login: string };
 type UserRow = RowDataPacket & { pk_usuario: number; usu_nombre: string; usu_login: string };
-const secret = (() => {
+function sessionSecret() {
   const value = process.env.SESSION_SECRET;
   if (!value || value.length < 32) throw new Error("SESSION_SECRET debe tener al menos 32 caracteres.");
   return value;
-})();
+}
 
 function signature(value: string) {
-  return createHmac("sha256", secret).update(value).digest("hex");
+  return createHmac("sha256", sessionSecret()).update(value).digest("hex");
 }
 
 export async function currentUser(): Promise<User | null> {
