@@ -1,4 +1,5 @@
 import mysql, { type RowDataPacket } from "mysql2/promise";
+import { rdsCa } from "./rds-ca";
 
 let pool: ReturnType<typeof mysql.createPool>;
 
@@ -9,15 +10,17 @@ function getPool() {
     throw new Error("Falta la configuración de MariaDB para el entorno publicado.");
   }
 
-  const certificate = process.env.DB_SSL_CA?.replace(/\\n/g, "\n");
+  const host = process.env.DB_HOST || "127.0.0.1";
+  const isVirginiaRds = host.endsWith(".us-east-1.rds.amazonaws.com");
+  const certificate = process.env.DB_SSL_CA?.replace(/\\n/g, "\n") || (isVirginiaRds ? rdsCa : undefined);
 
   pool = mysql.createPool({
-    host: process.env.DB_HOST || "127.0.0.1",
+    host,
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "crm_marcadi",
-    ssl: certificate ? { ca: certificate, rejectUnauthorized: true } : undefined,
+    ssl: certificate ? { ca: certificate, rejectUnauthorized: true, verifyIdentity: true } : undefined,
     waitForConnections: true,
     connectionLimit: 4,
     dateStrings: true,
