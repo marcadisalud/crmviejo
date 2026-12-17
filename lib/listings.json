@@ -1,0 +1,1866 @@
+{
+  "componentes.php": [
+    {
+      "menu": 4,
+      "listing": 1,
+      "table": "componente",
+      "id": "pk_componente",
+      "fields": [
+        "com_nombre",
+        "com_nivel",
+        "fk_tipo_componente",
+        "fk_menu",
+        "com_activo",
+        "fk_intranet",
+        "fk_componente_origen",
+        "fk_componente_destino",
+        "com_titulo_boton_volver",
+        "com_titulo_edicion"
+      ],
+      "filters": [
+        "C.com_borrado=0"
+      ]
+    }
+  ],
+  "tablas.php": [
+    {
+      "menu": 3,
+      "listing": 2,
+      "table": "tabla",
+      "id": "pk_tabla",
+      "fields": [
+        "tab_nombre",
+        "tab_descripcion",
+        "fk_campo_pk",
+        "fk_campo_pk2",
+        "fk_campo_pk3",
+        "fk_campo_name",
+        "fk_campo_color",
+        "tab_tablacreada",
+        "tab_prefijousado",
+        "tab_fechacreacion"
+      ],
+      "filters": [
+        "C.fk_campo_borrado=0"
+      ]
+    }
+  ],
+  "menus.php": [
+    {
+      "menu": 5,
+      "listing": 10,
+      "table": "menu",
+      "id": "pk_menu",
+      "fields": [
+        "men_orden",
+        "men_nombre",
+        "men_icono",
+        "men_link",
+        "fk_menu",
+        "men_activo",
+        "men_mostrarenmenu"
+      ],
+      "filters": [
+        "C.men_borrado=0"
+      ]
+    }
+  ],
+  "usuarios.php": [
+    {
+      "menu": 6,
+      "listing": 11,
+      "table": "usuario",
+      "id": "pk_usuario",
+      "fields": [
+        "usu_nombre",
+        "usu_login",
+        "fk_tipo_usuario",
+        "fk_franquicia",
+        "fk_perfil",
+        "usu_fechaultimoacceso",
+        "usu_activo",
+        "fk_cuentacorreo",
+        "usu_fechacreacion",
+        "usu_fechapenultimoacceso"
+      ],
+      "filters": [
+        "C.usu_borrado=0"
+      ]
+    }
+  ],
+  "perfiles.php": [
+    {
+      "menu": 11,
+      "listing": 12,
+      "table": "perfil",
+      "id": "pk_perfil",
+      "fields": [
+        "per_nombre",
+        "fk_tipo_usuario",
+        "per_descripcion",
+        "per_activo"
+      ],
+      "filters": [
+        "C.per_borrado=0"
+      ]
+    }
+  ],
+  "colacorreo.php": [
+    {
+      "menu": 9,
+      "listing": 13,
+      "table": "colacorreo",
+      "id": "pk_colacorreo",
+      "fields": [
+        "col_nombre",
+        "fk_estadocorreo",
+        "col_to",
+        "fk_franquicia",
+        "col_fechacreacion",
+        "col_fechaenvio",
+        "fk_menu",
+        "fk_usuario_creador",
+        "fk_cuentacorreo",
+        "col_nombremostrar"
+      ],
+      "filters": [
+        "C.col_borrado=0",
+        "(COALESCE(U.fk_franquicia,0)=0 OR C.fk_franquicia=U.fk_franquicia)",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)",
+        "EXISTS (SELECT 1 FROM usuario_pais P WHERE P.fk_usuario=U.pk_usuario AND P.fk_pais=C.fk_pais)"
+      ]
+    }
+  ],
+  "sesiones.php": [
+    {
+      "menu": 7,
+      "listing": 14,
+      "table": "sesion",
+      "id": "pk_sesion",
+      "fields": [
+        "ses_fechainiciosesion",
+        "ses_fechaultimaactividad",
+        "fk_usuario",
+        "fk_franquicia",
+        "ses_ip",
+        "ses_activa",
+        "ses_administrador",
+        "ses_pais",
+        "fk_emisor",
+        "fk_pais"
+      ],
+      "filters": [
+        "C.ses_borrado=0",
+        "(COALESCE(U.fk_franquicia,0)=0 OR C.fk_franquicia=U.fk_franquicia)",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)"
+      ]
+    }
+  ],
+  "empresas.php": [
+    {
+      "menu": 13,
+      "listing": 15,
+      "table": "emisor",
+      "id": "pk_emisor",
+      "fields": [
+        "emi_nombre",
+        "fk_tipo_entidad",
+        "emi_telefono",
+        "emi_email",
+        "emi_icono",
+        "emi_activo",
+        "emi_nombrefiscal",
+        "emi_nifcif",
+        "emi_direccion",
+        "emi_poblacion"
+      ],
+      "filters": [
+        "C.emi_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.pk_emisor)"
+      ]
+    }
+  ],
+  "clientesfinales.php": [
+    {
+      "menu": 19,
+      "listing": 17,
+      "table": "cliente",
+      "id": "pk_cliente",
+      "fields": [
+        "cli_fechacreacion",
+        "cli_fechamodificacion",
+        "cli_nombre",
+        "cli_apellido1",
+        "cli_apellido2",
+        "cli_email",
+        "fk_estadocliente",
+        "cli_telefono",
+        "cli_telefono2",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.cli_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "cuentascorreo.php": [
+    {
+      "menu": 37,
+      "listing": 26,
+      "table": "cuentacorreo",
+      "id": "pk_cuentacorreo",
+      "fields": [
+        "cue_nombre",
+        "fk_franquicia",
+        "fk_pais",
+        "cue_nombremostrar",
+        "fk_tipo_correo",
+        "cue_puertosalida",
+        "cue_activo",
+        "cue_nombreusuario",
+        "cue_servidorentrante",
+        "cue_servidorsalida"
+      ],
+      "filters": [
+        "C.cue_borrado=0"
+      ]
+    }
+  ],
+  "proveedores.php": [
+    {
+      "menu": 38,
+      "listing": 28,
+      "table": "proveedor",
+      "id": "pk_proveedor",
+      "fields": [
+        "prove_nombre",
+        "prove_nombrefiscal",
+        "fk_tipo_colaboracion",
+        "fk_tipo_proveedor",
+        "prove_telefono",
+        "prove_telefono2",
+        "prove_personacontacto",
+        "prove_fechavencimientocontrato",
+        "prove_fechavencimientorevisioncondiciones",
+        "prove_fiscalid"
+      ],
+      "filters": [
+        "C.prove_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_proveedor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_proveedor=C.pk_proveedor)"
+      ]
+    }
+  ],
+  "eventos.php": [
+    {
+      "menu": 39,
+      "listing": 30,
+      "table": "evento",
+      "id": "pk_evento",
+      "fields": [
+        "eve_fecha",
+        "eve_nombre",
+        "fk_cliente",
+        "fk_franquicia",
+        "eve_fechafin",
+        "eve_realizado",
+        "eve_anulado",
+        "fk_producto",
+        "fk_salaecox"
+      ],
+      "filters": [
+        "C.eve_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "registro.php": [
+    {
+      "menu": 46,
+      "listing": 54,
+      "table": "registro",
+      "id": "pk_registro",
+      "fields": [
+        "reg_fecha",
+        "fk_usuario",
+        "fk_franquicia",
+        "fk_menu",
+        "fk_accion",
+        "reg_elemento",
+        "reg_identificadorpk",
+        "reg_identificadorpk2",
+        "reg_identificadorpk3",
+        "reg_nivelcomponente"
+      ],
+      "filters": [
+        "(COALESCE(U.fk_franquicia,0)=0 OR C.fk_franquicia=U.fk_franquicia)"
+      ]
+    }
+  ],
+  "calendarioslaborales.php": [
+    {
+      "menu": 58,
+      "listing": 96,
+      "table": "calendariolaboral",
+      "id": "pk_calendariolaboral",
+      "fields": [
+        "cale_nombre",
+        "cale_activo",
+        "fk_pais"
+      ],
+      "filters": [
+        "C.cale_borrado=0"
+      ]
+    }
+  ],
+  "incidencias.php": [
+    {
+      "menu": 60,
+      "listing": 101,
+      "table": "incidencia",
+      "id": "pk_incidencia",
+      "fields": [
+        "inc_fechacreacion",
+        "inc_identificador",
+        "inc_rmaproveedor",
+        "fk_tipo_incidencia",
+        "fk_franquicia",
+        "inc_centro",
+        "fk_proveedor",
+        "fk_maquina",
+        "inc_fecha",
+        "inc_resuelta"
+      ],
+      "filters": [
+        "C.inc_borrado=0",
+        "(COALESCE(U.fk_franquicia,0)=0 OR C.fk_franquicia=U.fk_franquicia)",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)"
+      ]
+    }
+  ],
+  "emails.php": [
+    {
+      "menu": 68,
+      "listing": 120,
+      "table": "email",
+      "id": "pk_email",
+      "fields": [
+        "ema_nombre",
+        "fk_tipo_email",
+        "fk_departamento",
+        "fk_dominio",
+        "ema_activo",
+        "ema_cuentaprincipal",
+        "ema_comprobadoGMB",
+        "ema_nombreusuario",
+        "ema_fechanacimientoasociada",
+        "ema_telefonorecuperacion"
+      ],
+      "filters": [
+        "C.ema_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)",
+        "EXISTS (SELECT 1 FROM usuario_dominio P WHERE P.fk_usuario=U.pk_usuario AND P.fk_dominio=C.fk_dominio)"
+      ]
+    }
+  ],
+  "sistemas.php": [
+    {
+      "menu": 69,
+      "listing": 122,
+      "table": "sistema",
+      "id": "pk_sistema",
+      "fields": [
+        "sis_nombre",
+        "fk_dominio",
+        "fk_proveedor",
+        "fk_tipo_sistema",
+        "sis_interno",
+        "sis_activo",
+        "sis_fechacreacion",
+        "sis_urlacceso",
+        "sis_urlaccesoadmin",
+        "sis_bloqueado"
+      ],
+      "filters": [
+        "C.sis_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_sistema P WHERE P.fk_usuario=U.pk_usuario AND P.fk_sistema=C.pk_sistema)",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)"
+      ]
+    }
+  ],
+  "dominios.php": [
+    {
+      "menu": 70,
+      "listing": 124,
+      "table": "dominio",
+      "id": "pk_dominio",
+      "fields": [
+        "dom_nombre",
+        "fk_tipo_dominio",
+        "fk_proveedor_contratado",
+        "fk_sistema",
+        "dom_fechacaducidad",
+        "dom_renovar",
+        "dom_costeanual",
+        "dom_activo",
+        "dom_fechacreacion",
+        "dom_webmail"
+      ],
+      "filters": [
+        "C.dom_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_dominio P WHERE P.fk_usuario=U.pk_usuario AND P.fk_dominio=C.pk_dominio)"
+      ]
+    }
+  ],
+  "contratos_laborales.php": [
+    {
+      "menu": 71,
+      "listing": 125,
+      "table": "contrato",
+      "id": "pk_contrato",
+      "fields": [
+        "fk_personal",
+        "fk_tipo_contrato",
+        "cont_fechainicio",
+        "cont_fechavencimiento",
+        "cont_fechafin",
+        "cont_centro",
+        "cont_fechafinperiodoprueba",
+        "cont_fechacreacion",
+        "cont_observaciones",
+        "cont_condiciones"
+      ],
+      "filters": [
+        "C.cont_borrado=0",
+        "C.fk_personal>0",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)"
+      ]
+    }
+  ],
+  "productos_ecox.php": [
+    {
+      "menu": 34,
+      "listing": 136,
+      "table": "producto",
+      "id": "pk_producto",
+      "fields": [
+        "prod_nombre",
+        "prod_semanaGestacion",
+        "prod_preciotarifa",
+        "fk_pais",
+        "prod_descripcion",
+        "prod_activo",
+        "prod_preciocondescuento",
+        "prod_fechacreacion",
+        "prod_preciotarifa_mexico",
+        "prod_preciotarifa_brasil"
+      ],
+      "filters": [
+        "C.prod_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_pais P WHERE P.fk_usuario=U.pk_usuario AND P.fk_pais=C.fk_pais)"
+      ]
+    }
+  ],
+  "centros.php": [
+    {
+      "menu": 73,
+      "listing": 150,
+      "table": "contratofranquicia",
+      "id": "pk_contratofranquicia",
+      "fields": [
+        "conf_nombrecentro",
+        "fk_tipo_apertura",
+        "conf_fechacontratoreservazona",
+        "conf_fechainicio",
+        "conf_fecharenovacion",
+        "conf_fecharenovacionalquilerlocal",
+        "conf_fecharenovacionalquilerecografo",
+        "conf_fechavencimientoseguro",
+        "fk_franquicia",
+        "fk_personal"
+      ],
+      "filters": [
+        "C.conf_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "zonas.php": [
+    {
+      "menu": 74,
+      "listing": 152,
+      "table": "provincia",
+      "id": "pk_provincia",
+      "fields": [
+        "pro_nombre",
+        "fk_pais",
+        "fk_region",
+        "pro_activo",
+        "pro_laser",
+        "pro_codigo"
+      ],
+      "filters": [
+        "C.pro_borrado=0"
+      ]
+    }
+  ],
+  "personal_franquicias.php": [
+    {
+      "menu": 75,
+      "listing": 156,
+      "table": "personal",
+      "id": "pk_personal",
+      "fields": [
+        "per_nombre",
+        "per_apellido1",
+        "per_apellido2",
+        "per_puesto",
+        "per_telefono",
+        "per_telefono2",
+        "fk_emisor",
+        "per_activo",
+        "per_fechanacimiento",
+        "per_dninie"
+      ],
+      "filters": [
+        "C.per_borrado=0",
+        "(fk_tipo_personal=2 OR fk_tipo_personal=0)",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)",
+        "EXISTS (SELECT 1 FROM usuario_pais P WHERE P.fk_usuario=U.pk_usuario AND P.fk_pais=C.fk_pais)"
+      ]
+    }
+  ],
+  "maquinaria.php": [
+    {
+      "menu": 76,
+      "listing": 158,
+      "table": "maquina",
+      "id": "pk_maquina",
+      "fields": [
+        "fk_tipo_elemento",
+        "fk_tipo_maquina",
+        "maq_modelo",
+        "maq_numeroserie",
+        "maq_numerolote",
+        "maq_franquicia",
+        "maq_centro",
+        "fk_estadomaquina",
+        "fk_tipo_cesion",
+        "fk_ubicacionmaquina"
+      ],
+      "filters": [
+        "C.maq_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)"
+      ]
+    }
+  ],
+  "telefonos.php": [
+    {
+      "menu": 79,
+      "listing": 160,
+      "table": "telefono",
+      "id": "pk_telefono",
+      "fields": [
+        "fk_contratofranquicia",
+        "tel_fijo",
+        "tel_fijo2",
+        "fk_tipo_telefono",
+        "tel_bizphone",
+        "tel_desvio",
+        "fk_contratofranquicia_desvio",
+        "tel_fechaalta",
+        "tel_fechaaltabizphone",
+        "tel_activo"
+      ],
+      "filters": [
+        "C.tel_borrado=0"
+      ]
+    }
+  ],
+  "registro_laboral.php": [
+    {
+      "menu": 80,
+      "listing": 162,
+      "table": "jornada",
+      "id": "pk_jornada",
+      "fields": [
+        "fk_usuario",
+        "jor_fechainicio",
+        "jor_fechafin",
+        "jor_tiempototal",
+        "jor_anyo",
+        "jor_bloqueado",
+        "jor_comentario",
+        "fk_mes"
+      ],
+      "filters": []
+    }
+  ],
+  "jornadas.php": [
+    {
+      "menu": 81,
+      "listing": 163,
+      "table": "jornada",
+      "id": "pk_jornada",
+      "fields": [
+        "jor_fechainicio",
+        "jor_fechafin",
+        "fk_mes",
+        "jor_anyo",
+        "jor_tiempototal",
+        "jor_bloqueado",
+        "jor_comentario",
+        "fk_usuario"
+      ],
+      "filters": [
+        "C.fk_usuario=U.pk_usuario"
+      ]
+    }
+  ],
+  "vacaciones.php": [
+    {
+      "menu": 83,
+      "listing": 183,
+      "table": "vacaciones",
+      "id": "pk_vacaciones",
+      "fields": [
+        "fk_personal",
+        "vac_nombre",
+        "vac_fechainicio",
+        "vac_fechafin",
+        "vac_anyo",
+        "fk_tipo_vacaciones",
+        "vac_dias",
+        "vac_fechacreacion",
+        "vac_identificadorgoogle",
+        "vac_googlecalendar"
+      ],
+      "filters": [
+        "C.vac_borrado=0"
+      ]
+    }
+  ],
+  "plantillas_horarios.php": [
+    {
+      "menu": 84,
+      "listing": 184,
+      "table": "plantillahorario",
+      "id": "pk_plantillahorario",
+      "fields": [
+        "pla_orden",
+        "pla_nombre",
+        "fk_tipo_plantillahorarios",
+        "pla_activo"
+      ],
+      "filters": [
+        "C.pla_borrado=0"
+      ]
+    }
+  ],
+  "materialcorporativo.php": [
+    {
+      "menu": 86,
+      "listing": 188,
+      "table": "materialcorporativo",
+      "id": "pk_materialcorporativo",
+      "fields": [
+        "fk_tipo_materialcorporativo",
+        "mat_marca",
+        "mat_modelo",
+        "mat_matricula",
+        "mat_telefonotablet_numero",
+        "mat_fecha_compra",
+        "mat_fecha_renovacionitv",
+        "mat_fecha_renovacionseguro",
+        "mat_activo",
+        "mat_numeroserie"
+      ],
+      "filters": [
+        "C.mat_borrado=0"
+      ]
+    }
+  ],
+  "absentismo.php": [
+    {
+      "menu": 87,
+      "listing": 190,
+      "table": "baja",
+      "id": "pk_baja",
+      "fields": [
+        "fk_personal",
+        "baj_fechainicio",
+        "baj_fechafin",
+        "baj_dias",
+        "fk_tipo_baja",
+        "baj_justificada",
+        "baj_anyo",
+        "baj_observaciones",
+        "baj_fechacreacion",
+        "fk_tipo_vacaciones"
+      ],
+      "filters": [
+        "C.baj_borrado=0"
+      ]
+    }
+  ],
+  "candidatos.php": [
+    {
+      "menu": 88,
+      "listing": 192,
+      "table": "personal",
+      "id": "pk_personal",
+      "fields": [
+        "per_nombre",
+        "per_apellido1",
+        "per_apellido2",
+        "per_fechanacimiento",
+        "per_telefono",
+        "per_telefono2",
+        "fk_centroformativo",
+        "per_categoriaformacion",
+        "per_dninie",
+        "per_direccion"
+      ],
+      "filters": [
+        "C.per_borrado=0",
+        "fk_tipo_personal=4"
+      ]
+    }
+  ],
+  "centrosformativos.php": [
+    {
+      "menu": 89,
+      "listing": 193,
+      "table": "centroformativo",
+      "id": "pk_centroformativo",
+      "fields": [
+        "cenf_nombre",
+        "fk_tipo_centroformativo",
+        "cenf_personacontacto",
+        "cenf_especialidad",
+        "cenf_telefono",
+        "cenf_telefono2",
+        "cenf_email",
+        "cenf_conveniopracticas",
+        "cenf_practicasretribuidas",
+        "cenf_activo"
+      ],
+      "filters": [
+        "C.cenf_borrado=0"
+      ]
+    }
+  ],
+  "tipos_aviso.php": [
+    {
+      "menu": 90,
+      "listing": 194,
+      "table": "tipo_aviso",
+      "id": "pk_tipo_aviso",
+      "fields": [
+        "tipavi_nombre",
+        "fk_tipo_intervalo",
+        "tipavi_diasantelacion",
+        "fk_mes_aviso",
+        "tipavi_diascaducidad",
+        "tipavi_personal_email",
+        "tipavi_email",
+        "tipavi_cco",
+        "tipavi_activo",
+        "tipavi_segundoaviso"
+      ],
+      "filters": [
+        "C.tipavi_borrado=0",
+        "pk_tipo_aviso IN(1,2,3,4,5,6,7,18,38,39)"
+      ]
+    }
+  ],
+  "avisos_rrhh.php": [
+    {
+      "menu": 91,
+      "listing": 195,
+      "table": "aviso",
+      "id": "pk_aviso",
+      "fields": [
+        "fk_tipo_aviso",
+        "avi_fecha",
+        "avi_fecha_caducidad",
+        "fk_personal",
+        "fk_materialcorporativo",
+        "avi_enviarcorreo",
+        "avi_email",
+        "avi_cco",
+        "avi_correoenviado",
+        "avi_fecha_envio"
+      ],
+      "filters": [
+        "C.avi_borrado=0",
+        "fk_tipo_aviso IN (1,2,3,4,5,6,7,15,18,38,39)"
+      ]
+    }
+  ],
+  "contactos_expansion.php": [
+    {
+      "menu": 94,
+      "listing": 197,
+      "table": "contacto",
+      "id": "pk_contacto",
+      "fields": [
+        "conta_fechaalta",
+        "conta_nombre",
+        "fk_provincia_actividad",
+        "conta_localidad_actividad",
+        "fk_origen",
+        "fk_suborigen",
+        "fk_estadocontacto",
+        "conta_telefono_movil",
+        "conta_telefono",
+        "conta_envioemail1"
+      ],
+      "filters": [
+        "C.conta_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)",
+        "EXISTS (SELECT 1 FROM usuario_pais P WHERE P.fk_usuario=U.pk_usuario AND P.fk_pais=C.fk_pais)"
+      ]
+    }
+  ],
+  "tipos_aviso_franquicia.php": [
+    {
+      "menu": 95,
+      "listing": 203,
+      "table": "tipo_aviso",
+      "id": "pk_tipo_aviso",
+      "fields": [
+        "tipavi_nombre",
+        "fk_tipo_intervalo",
+        "tipavi_diasantelacion",
+        "tipavi_diasantelacion2",
+        "fk_mes_aviso",
+        "tipavi_email",
+        "tipavi_cco",
+        "tipavi_activo",
+        "tipavi_segundoaviso",
+        "tipavi_personal_email"
+      ],
+      "filters": [
+        "C.tipavi_borrado=0",
+        "(pk_tipo_aviso=17 OR pk_tipo_aviso=31 OR pk_tipo_aviso=32 OR pk_tipo_aviso=33 OR pk_tipo_aviso=37 OR pk_tipo_aviso>=41)"
+      ]
+    }
+  ],
+  "equipo_trabajo.php": [
+    {
+      "menu": 97,
+      "listing": 205,
+      "table": "equipotrabajo",
+      "id": "pk_equipotrabajo",
+      "fields": [
+        "equ_nombre",
+        "equ_color",
+        "equ_activo"
+      ],
+      "filters": [
+        "C.equ_borrado=0"
+      ]
+    }
+  ],
+  "asignacion_material.php": [
+    {
+      "menu": 98,
+      "listing": 206,
+      "table": "asignacionmaterial",
+      "id": "pk_asignacionmaterial",
+      "fields": [
+        "fk_materialcorporativo",
+        "fk_personal",
+        "asi_fecha_solicitud",
+        "asi_fecha_asignacion",
+        "asi_fecha_finasignacion",
+        "asi_activo",
+        "fk_usuario_creador",
+        "asi_fecha_creacion",
+        "asi_observaciones"
+      ],
+      "filters": [
+        "C.asi_borrado=0"
+      ]
+    }
+  ],
+  "personal.php": [
+    {
+      "menu": 29,
+      "listing": 207,
+      "table": "personal",
+      "id": "pk_personal",
+      "fields": [
+        "per_nombre",
+        "per_apellido1",
+        "per_apellido2",
+        "fk_tipo_contrato_actual",
+        "fk_emisor_contratoactual",
+        "per_fecha_contratoinicio_actual",
+        "per_fecha_contratofin_actual",
+        "per_vacacionestotales",
+        "per_vacacionesusadas",
+        "per_diasbaja_justificados"
+      ],
+      "filters": [
+        "C.per_borrado=0",
+        "(fk_tipo_personal=1 OR fk_tipo_personal=3 OR fk_tipo_personal=0)"
+      ]
+    }
+  ],
+  "avisos_expansion.php": [
+    {
+      "menu": 99,
+      "listing": 208,
+      "table": "aviso",
+      "id": "pk_aviso",
+      "fields": [
+        "avi_nombre",
+        "avi_fecha",
+        "avi_fecha_caducidad",
+        "fk_contacto",
+        "avi_enviarcorreo",
+        "avi_email",
+        "avi_cco",
+        "avi_correoenviado",
+        "avi_fecha_envio",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.avi_borrado=0",
+        "fk_tipo_aviso=8"
+      ]
+    }
+  ],
+  "avisos_franquicias.php": [
+    {
+      "menu": 100,
+      "listing": 209,
+      "table": "aviso",
+      "id": "pk_aviso",
+      "fields": [
+        "avi_nombre",
+        "fk_tipo_aviso",
+        "avi_fecha",
+        "fk_franquicia",
+        "avi_enviarcorreo",
+        "avi_email",
+        "avi_cco",
+        "avi_correoenviado",
+        "avi_fecha_envio",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.avi_borrado=0",
+        "(fk_tipo_aviso=9 OR fk_tipo_aviso=17 OR fk_tipo_aviso=31 OR fk_tipo_aviso=32 OR fk_tipo_aviso=33 OR fk_tipo_aviso=37 OR fk_tipo_aviso>=41)",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "origenes_expansion.php": [
+    {
+      "menu": 101,
+      "listing": 210,
+      "table": "origen",
+      "id": "pk_origen",
+      "fields": [
+        "ori_nombre",
+        "ori_descripcion",
+        "ori_activo"
+      ],
+      "filters": [
+        "C.ori_borrado=0"
+      ]
+    }
+  ],
+  "emails_franquicia.php": [
+    {
+      "menu": 107,
+      "listing": 213,
+      "table": "email",
+      "id": "pk_email",
+      "fields": [
+        "ema_nombre",
+        "fk_tipo_email",
+        "fk_departamento",
+        "fk_dominio",
+        "ema_cuentaprincipal",
+        "ema_comprobadoGMB",
+        "ema_nombreusuario",
+        "ema_fechanacimientoasociada",
+        "ema_telefonorecuperacion",
+        "ema_personatelefonorecuperacion"
+      ],
+      "filters": [
+        "C.ema_borrado=0",
+        "ema_activo=1",
+        "EXISTS (SELECT 1 FROM usuario_emisor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_emisor=C.fk_emisor)",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "accesos.php": [
+    {
+      "menu": 106,
+      "listing": 214,
+      "table": "acceso",
+      "id": "pk_acceso",
+      "fields": [
+        "fk_sistema",
+        "acc_nombre"
+      ],
+      "filters": [
+        "C.acc_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_sistema P WHERE P.fk_usuario=U.pk_usuario AND P.fk_sistema=C.fk_sistema)",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "agenda.php": [
+    {
+      "menu": 105,
+      "listing": 220,
+      "table": "evento",
+      "id": "pk_evento",
+      "fields": [
+        "eve_fecha",
+        "eve_nombre",
+        "fk_cliente",
+        "fk_franquicia",
+        "eve_fechafin",
+        "eve_realizado",
+        "eve_anulado",
+        "fk_producto",
+        "fk_salaecox"
+      ],
+      "filters": [
+        "C.eve_borrado=0",
+        "fk_tipo_evento=1",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)",
+        "EXISTS (SELECT 1 FROM usuario_salaecox P WHERE P.fk_usuario=U.pk_usuario AND P.fk_salaecox=C.fk_salaecox)"
+      ]
+    }
+  ],
+  "avisos_clientes.php": [
+    {
+      "menu": 108,
+      "listing": 221,
+      "table": "aviso",
+      "id": "pk_aviso",
+      "fields": [
+        "avi_nombre",
+        "avi_fecha",
+        "avi_fecha_caducidad",
+        "fk_cliente",
+        "avi_enviarcorreo",
+        "avi_email",
+        "avi_cco",
+        "avi_correoenviado",
+        "avi_fecha_envio",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.avi_borrado=0",
+        "fk_tipo_aviso=14",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "suministros.php": [
+    {
+      "menu": 111,
+      "listing": 222,
+      "table": "suministro",
+      "id": "pk_suministro",
+      "fields": [
+        "sum_nombre",
+        "sum_descripcion",
+        "fk_tipo_suministro",
+        "sum_precio",
+        "sum_fechacreacion",
+        "sum_activo",
+        "sum_precio_mexico",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.sum_borrado=0"
+      ]
+    }
+  ],
+  "pedidos.php": [
+    {
+      "menu": 33,
+      "listing": 223,
+      "table": "pedido",
+      "id": "pk_pedido",
+      "fields": [
+        "ped_identificador",
+        "fk_franquicia",
+        "ped_completado",
+        "ped_fecha",
+        "ped_servido",
+        "ped_total",
+        "fk_usuario_creador",
+        "ped_fechacreacion",
+        "ped_pagado",
+        "ped_observaciones"
+      ],
+      "filters": [
+        "C.ped_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "ventas.php": [
+    {
+      "menu": 113,
+      "listing": 226,
+      "table": "venta",
+      "id": "pk_venta",
+      "fields": [
+        "ven_fecha",
+        "ven_identificador",
+        "ven_total",
+        "fk_cliente",
+        "fk_franquicia",
+        "ven_pagada",
+        "ven_fechacobro"
+      ],
+      "filters": [
+        "C.ven_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "complementos_ecox.php": [
+    {
+      "menu": 114,
+      "listing": 228,
+      "table": "complemento",
+      "id": "pk_complemento",
+      "fields": [
+        "fk_franquicia",
+        "comp_nombre",
+        "comp_descripcion",
+        "comp_preciotarifa",
+        "fk_tipo_complemento",
+        "fk_usuario_creador",
+        "comp_activo",
+        "comp_preciotarifa_mexico",
+        "comp_preciocondescuento",
+        "comp_fechacreacion"
+      ],
+      "filters": [
+        "C.comp_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_pais P WHERE P.fk_usuario=U.pk_usuario AND P.fk_pais=C.fk_pais)"
+      ]
+    }
+  ],
+  "ventas_clientes.php": [
+    {
+      "menu": 115,
+      "listing": 229,
+      "table": "venta",
+      "id": "pk_venta",
+      "fields": [
+        "ven_fecha",
+        "ven_identificador",
+        "ven_total",
+        "fk_cliente",
+        "fk_franquicia",
+        "ven_pagada",
+        "ven_fechacobro"
+      ],
+      "filters": [
+        "C.ven_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "ginecologos.php": [
+    {
+      "menu": 116,
+      "listing": 233,
+      "table": "ginecologo",
+      "id": "pk_ginecologo",
+      "fields": [
+        "gin_nombre",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.gin_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "ginecologo.php": [
+    {
+      "menu": 117,
+      "listing": 234,
+      "table": "ginecologo",
+      "id": "pk_ginecologo",
+      "fields": [
+        "gin_nombre",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.gin_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "promociones.php": [
+    {
+      "menu": 119,
+      "listing": 236,
+      "table": "promocion",
+      "id": "pk_promocion",
+      "fields": [
+        "prom_nombre",
+        "prom_fechainicio",
+        "prom_fechafin",
+        "prom_descuento",
+        "prom_activo",
+        "prom_repescadefecto",
+        "prom_tracking",
+        "prom_descripcion",
+        "prom_fechacreacion",
+        "old_fk_pais"
+      ],
+      "filters": [
+        "C.prom_borrado=0"
+      ]
+    }
+  ],
+  "bloqueos.php": [
+    {
+      "menu": 120,
+      "listing": 239,
+      "table": "bloqueoip",
+      "id": "pk_bloqueoip",
+      "fields": [
+        "blo_ip",
+        "blo_fechainiciobloqueo",
+        "blo_fechafinbloqueo",
+        "blo_activo"
+      ],
+      "filters": []
+    }
+  ],
+  "avisos_clientes_finales.php": [
+    {
+      "menu": 121,
+      "listing": 240,
+      "table": "aviso",
+      "id": "pk_aviso",
+      "fields": [
+        "avi_nombre",
+        "avi_fecha",
+        "fk_cliente",
+        "avi_enviarcorreo",
+        "avi_email",
+        "avi_cco",
+        "avi_correoenviado",
+        "avi_fecha_envio",
+        "fk_usuario_creador",
+        "avi_fecha_creacion"
+      ],
+      "filters": [
+        "C.avi_borrado=0",
+        "(fk_tipo_aviso=14 OR fk_tipo_aviso=41 OR fk_tipo_aviso>=42)",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "peticiones_franquicias.php": [
+    {
+      "menu": 126,
+      "listing": 244,
+      "table": "peticion",
+      "id": "pk_peticion",
+      "fields": [
+        "pet_identificador",
+        "pet_nombre",
+        "fk_franquicia",
+        "pet_fecha",
+        "pet_fechalimite",
+        "fk_usuario_creador",
+        "pet_completado",
+        "pet_fechacompletado",
+        "pet_descripcion",
+        "pet_fechacreacion"
+      ],
+      "filters": [
+        "C.pet_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_peticion P WHERE P.fk_usuario=U.pk_usuario AND P.fk_peticion=C.pk_peticion)"
+      ]
+    }
+  ],
+  "complementos.php": [
+    {
+      "menu": 129,
+      "listing": 250,
+      "table": "complemento",
+      "id": "pk_complemento",
+      "fields": [
+        "comp_nombre",
+        "comp_preciotarifa",
+        "comp_descripcion",
+        "fk_tipo_complemento",
+        "comp_activo",
+        "comp_preciotarifa_mexico",
+        "comp_preciocondescuento",
+        "comp_fechacreacion",
+        "fk_usuario_creador",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.comp_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "inmuebles.php": [
+    {
+      "menu": 132,
+      "listing": 259,
+      "table": "inmueble",
+      "id": "pk_inmueble",
+      "fields": [
+        "fk_tipo_inmueble",
+        "fk_emisor",
+        "inm_nombre",
+        "inm_poblacion",
+        "inm_fechainiciocontrato",
+        "inm_fechavencimientocontrato",
+        "inm_fecharevisionipc",
+        "inm_fechavencimientoseguro",
+        "inm_duracion",
+        "inm_plazopreaviso"
+      ],
+      "filters": [
+        "C.inm_borrado=0"
+      ]
+    }
+  ],
+  "contratos_proveedores.php": [
+    {
+      "menu": 133,
+      "listing": 262,
+      "table": "contrato",
+      "id": "pk_contrato",
+      "fields": [
+        "fk_proveedor",
+        "cont_servicio",
+        "cont_periodicidad",
+        "cont_fechainicio",
+        "cont_fechavencimiento",
+        "cont_fechavencimientorevisioncondiciones",
+        "cont_esmarca",
+        "cont_fechafin",
+        "cont_fechafinperiodoprueba",
+        "cont_fechacreacion"
+      ],
+      "filters": [
+        "C.cont_borrado=0",
+        "C.fk_proveedor>0",
+        "EXISTS (SELECT 1 FROM usuario_proveedor P WHERE P.fk_usuario=U.pk_usuario AND P.fk_proveedor=C.fk_proveedor)"
+      ]
+    }
+  ],
+  "configuracion_avisos_proveedores.php": [
+    {
+      "menu": 134,
+      "listing": 263,
+      "table": "tipo_aviso",
+      "id": "pk_tipo_aviso",
+      "fields": [
+        "tipavi_nombre",
+        "fk_tipo_intervalo",
+        "tipavi_diasantelacion",
+        "tipavi_diascaducidad",
+        "tipavi_segundoaviso",
+        "tipavi_diasantelacion2",
+        "tipavi_diascaducidad2",
+        "tipavi_email",
+        "tipavi_cco",
+        "tipavi_activo"
+      ],
+      "filters": [
+        "C.tipavi_borrado=0",
+        "pk_tipo_aviso IN(24,25,26,27,28,29,40)"
+      ]
+    }
+  ],
+  "alertas_agenda.php": [
+    {
+      "menu": 135,
+      "listing": 265,
+      "table": "alertaagenda",
+      "id": "pk_alertaagenda",
+      "fields": [
+        "ale_fechainicio",
+        "ale_fechafin",
+        "ale_nombre",
+        "fk_tipo_alertaagenda",
+        "fk_franquicia",
+        "fk_salaecox",
+        "ale_color",
+        "ale_fechacreacion",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.ale_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "solicitudes_marketing.php": [
+    {
+      "menu": 136,
+      "listing": 266,
+      "table": "solicitud",
+      "id": "pk_solicitud",
+      "fields": [
+        "sol_fechacreacion",
+        "sol_identificador",
+        "fk_tipo_solicitud",
+        "fk_franquicia",
+        "fk_usuario_creador",
+        "sol_fechacomienzo",
+        "sol_fechafin",
+        "sol_horacomienzo",
+        "sol_horafinalizacion",
+        "sol_observaciones"
+      ],
+      "filters": [
+        "C.sol_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "ordenestrabajo.php": [
+    {
+      "menu": 137,
+      "listing": 267,
+      "table": "trabajo",
+      "id": "pk_trabajo",
+      "fields": [
+        "tra_fechacreacion",
+        "tra_nombre",
+        "fk_usuario_creador",
+        "fk_peticion",
+        "tra_enviarcorreo",
+        "tra_fechalimite",
+        "tra_completado",
+        "tra_fechacompletado",
+        "tra_descripcion",
+        "tra_enviado"
+      ],
+      "filters": [
+        "C.tra_borrado=0",
+        "EXISTS (SELECT 1 FROM trabajo_usuario W WHERE W.fk_trabajo=C.pk_trabajo AND W.fk_usuario=U.pk_usuario)"
+      ]
+    }
+  ],
+  "configuracion_avisos_peticiones.php": [
+    {
+      "menu": 138,
+      "listing": 268,
+      "table": "tipo_aviso",
+      "id": "pk_tipo_aviso",
+      "fields": [
+        "tipavi_nombre",
+        "fk_tipo_intervalo",
+        "tipavi_diasantelacion",
+        "tipavi_diascaducidad",
+        "tipavi_segundoaviso",
+        "tipavi_diasantelacion2",
+        "tipavi_diascaducidad2",
+        "tipavi_email",
+        "tipavi_cco",
+        "tipavi_activo"
+      ],
+      "filters": [
+        "C.tipavi_borrado=0",
+        "(pk_tipo_aviso=34 OR pk_tipo_aviso=35)"
+      ]
+    }
+  ],
+  "contratos_inmuebles.php": [
+    {
+      "menu": 141,
+      "listing": 275,
+      "table": "contrato",
+      "id": "pk_contrato",
+      "fields": [
+        "fk_inmueble",
+        "cont_titularcontrato",
+        "cont_importecuota",
+        "cont_cantidadfianza",
+        "cont_cantidadgarantia",
+        "cont_periodicidad",
+        "cont_fechainicio",
+        "cont_fechavencimiento",
+        "cont_fecharevisionipc",
+        "cont_fechafin"
+      ],
+      "filters": [
+        "C.cont_borrado=0",
+        "fk_inmueble>0"
+      ]
+    }
+  ],
+  "etiquetas.php": [
+    {
+      "menu": 142,
+      "listing": 276,
+      "table": "etiquetatexto",
+      "id": "pk_etiquetatexto",
+      "fields": [
+        "eti_nombre",
+        "fk_menu",
+        "eti_descripcion"
+      ],
+      "filters": [
+        "C.eti_borrado=0"
+      ]
+    }
+  ],
+  "productos.php": [
+    {
+      "menu": 128,
+      "listing": 287,
+      "table": "producto_descuento",
+      "id": "pk_producto_descuento",
+      "fields": [
+        "prodes_nombre",
+        "prodes_preciotarifaoriginal",
+        "prodes_preciotarifa",
+        "prodes_semanagestacion",
+        "prodes_descripcion",
+        "prodes_activo",
+        "prodes_descuento",
+        "prodes_bloqueo",
+        "fk_producto",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.prodes_borrado=0",
+        "(COALESCE(U.fk_franquicia,0)=0 OR C.fk_franquicia=U.fk_franquicia)"
+      ]
+    }
+  ],
+  "consentimientos.php": [
+    {
+      "menu": 148,
+      "listing": 288,
+      "table": "consentimiento",
+      "id": "pk_consentimiento",
+      "fields": [
+        "cons_fechacreacion",
+        "fk_tipo_consentimiento",
+        "fk_cliente",
+        "cons_fechaprevistaparto",
+        "cons_aceptacomunicacion",
+        "cons_semanasgestacion",
+        "cons_hospitalprivado",
+        "cons_hospitalprevistoparto",
+        "cons_ecografiaprevia",
+        "cons_ecografiaprevialugar"
+      ],
+      "filters": [
+        "C.cons_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    },
+    {
+      "menu": 150,
+      "listing": 305,
+      "table": "consentimiento",
+      "id": "pk_consentimiento",
+      "fields": [
+        "cons_fechacreacion",
+        "fk_tipo_consentimiento",
+        "fk_franquicia",
+        "fk_cliente",
+        "cons_fechaprevistaparto",
+        "cons_aceptacomunicacion",
+        "cons_semanasgestacion",
+        "cons_hospitalprivado",
+        "cons_hospitalprevistoparto",
+        "cons_ecografiaprevia"
+      ],
+      "filters": [
+        "C.cons_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "avisosmaquinas.php": [
+    {
+      "menu": 149,
+      "listing": 290,
+      "table": "tipo_aviso",
+      "id": "pk_tipo_aviso",
+      "fields": [
+        "tipavi_nombre",
+        "fk_tipo_intervalo",
+        "tipavi_diasantelacion",
+        "tipavi_email",
+        "tipavi_cco",
+        "tipavi_activo",
+        "tipavi_segundoaviso",
+        "tipavi_diasantelacion2",
+        "tipavi_personal_email",
+        "tipavi_diascaducidad"
+      ],
+      "filters": [
+        "C.tipavi_borrado=0",
+        "pk_tipo_aviso=36"
+      ]
+    }
+  ],
+  "configuracion_informes.php": [
+    {
+      "menu": 151,
+      "listing": 306,
+      "table": "informe",
+      "id": "pk_informe",
+      "fields": [
+        "inf_nombre",
+        "fk_menu",
+        "inf_activo",
+        "inf_boton",
+        "inf_descripcion",
+        "fk_tabla",
+        "fk_usuario_creador"
+      ],
+      "filters": [
+        "C.inf_borrado=0"
+      ]
+    }
+  ],
+  "contactosweb.php": [
+    {
+      "menu": 156,
+      "listing": 319,
+      "table": "contactoweb",
+      "id": "pk_contactoweb",
+      "fields": [
+        "conw_fechacreacion",
+        "conw_nombre",
+        "conw_telefono",
+        "conw_email",
+        "conw_comentarios",
+        "conw_aceptapolitica",
+        "conw_aceptaenviocesion",
+        "conw_idactivecampaign",
+        "conw_url",
+        "fk_emisor"
+      ],
+      "filters": [
+        "C.conw_borrado=0"
+      ]
+    }
+  ],
+  "listadosactivecampaign.php": [
+    {
+      "menu": 157,
+      "listing": 320,
+      "table": "listaactive",
+      "id": "pk_listaactive",
+      "fields": [
+        "lisa_nombre",
+        "lisa_activo",
+        "lisa_observaciones"
+      ],
+      "filters": []
+    }
+  ],
+  "salasecox.php": [
+    {
+      "menu": 158,
+      "listing": 321,
+      "table": "salaecox",
+      "id": "pk_salaecox",
+      "fields": [
+        "sala_nombre",
+        "sala_orden",
+        "sala_activo",
+        "sala_denominacion",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.sala_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_salaecox P WHERE P.fk_usuario=U.pk_usuario AND P.fk_salaecox=C.pk_salaecox)"
+      ]
+    }
+  ],
+  "salas_ecox.php": [
+    {
+      "menu": 159,
+      "listing": 322,
+      "table": "salaecox",
+      "id": "pk_salaecox",
+      "fields": [
+        "sala_nombre",
+        "sala_denominacion",
+        "fk_franquicia",
+        "sala_orden",
+        "sala_activo"
+      ],
+      "filters": [
+        "C.sala_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)",
+        "EXISTS (SELECT 1 FROM usuario_salaecox P WHERE P.fk_usuario=U.pk_usuario AND P.fk_salaecox=C.pk_salaecox)"
+      ]
+    }
+  ],
+  "tipos_complementos.php": [
+    {
+      "menu": 160,
+      "listing": 323,
+      "table": "tipo_complemento",
+      "id": "pk_tipo_complemento",
+      "fields": [
+        "tipcompl_nombre",
+        "tipcompl_activo",
+        "fk_franquicia"
+      ],
+      "filters": [
+        "C.tipcompl_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "tipos_complementos_ecox.php": [
+    {
+      "menu": 161,
+      "listing": 324,
+      "table": "tipo_complemento",
+      "id": "pk_tipo_complemento",
+      "fields": [
+        "tipcompl_nombre",
+        "fk_franquicia",
+        "tipcompl_activo"
+      ],
+      "filters": [
+        "C.tipcompl_borrado=0",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "consentimientos_matrona.php": [
+    {
+      "menu": 163,
+      "listing": 327,
+      "table": "consentimiento",
+      "id": "pk_consentimiento",
+      "fields": [
+        "cons_fechacreacion",
+        "fk_cliente",
+        "cons_matrona",
+        "cons_numcolegiado",
+        "cons_fechaprevistaparto",
+        "cons_semanasgestacion",
+        "cons_hospitalprivado",
+        "cons_hospitalprevistoparto",
+        "cons_ecografiaprevia",
+        "cons_ecografiaprevialugar"
+      ],
+      "filters": [
+        "C.cons_borrado=0",
+        "fk_tipo_consentimiento=2",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "consentimientos_nutricion.php": [
+    {
+      "menu": 162,
+      "listing": 328,
+      "table": "consentimiento",
+      "id": "pk_consentimiento",
+      "fields": [
+        "cons_fechacreacion",
+        "fk_cliente",
+        "cons_nutricionista",
+        "cons_fechaprevistaparto",
+        "cons_semanasgestacion",
+        "cons_hospitalprivado",
+        "cons_hospitalprevistoparto",
+        "cons_ecografiaprevia",
+        "cons_ecografiaprevialugar",
+        "cons_ecografiapreviaexperiencia"
+      ],
+      "filters": [
+        "C.cons_borrado=0",
+        "fk_tipo_consentimiento=3",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "consentimientos_psicologia.php": [
+    {
+      "menu": 164,
+      "listing": 329,
+      "table": "consentimiento",
+      "id": "pk_consentimiento",
+      "fields": [
+        "cons_fechacreacion",
+        "fk_cliente",
+        "cons_psicologo",
+        "cons_numcolegiado",
+        "cons_fechaprevistaparto",
+        "cons_semanasgestacion",
+        "cons_hospitalprivado",
+        "cons_hospitalprevistoparto",
+        "cons_ecografiaprevia",
+        "cons_ecografiaprevialugar"
+      ],
+      "filters": [
+        "C.cons_borrado=0",
+        "fk_tipo_consentimiento=4",
+        "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"
+      ]
+    }
+  ],
+  "perfil_usuario.php": [
+    {
+      "menu": 10,
+      "listing": 0,
+      "table": "usuario",
+      "id": "pk_usuario",
+      "fields": [
+        "usu_nombre",
+        "usu_login",
+        "usu_email",
+        "usu_telefono",
+        "usu_fechaultimoacceso"
+      ],
+      "filters": [
+        "C.pk_usuario=U.pk_usuario"
+      ]
+    }
+  ],
+  "configuracion.php": [
+    {
+      "menu": 12,
+      "listing": 0,
+      "table": "configuracion",
+      "id": "pk_configuracion",
+      "fields": [
+        "con_nombresistema",
+        "con_minutosesion",
+        "con_numregistrospagina",
+        "con_duracioneventosdefecto",
+        "con_modomantenimiento"
+      ],
+      "filters": [
+        "C.pk_configuracion=1"
+      ]
+    }
+  ]
+}

@@ -4,8 +4,8 @@ import { logoutAction } from "@/app/actions";
 import type { ReactNode } from "react";
 
 const links = [
-  { href: "/modulos", label: "Catálogos", Icon: Grid2X2 },
   { href: "/", label: "Inicio", Icon: LayoutDashboard },
+  { href: "/modulos", label: "Módulos", Icon: Grid2X2 },
   { href: "/contactos", label: "Contactos", Icon: ContactRound },
   { href: "/clientes", label: "Clientes", Icon: UsersRound },
   { href: "/franquicias", label: "Franquicias", Icon: Store },
