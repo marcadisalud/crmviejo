@@ -2,11 +2,14 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { currentUser } from "@/lib/auth";
 
+const collections = ["archivosMarcadi", "archivos", "archivosDemoBenuren",
+  "archivosIMED", "archivosPalex", "archivosSonoscape"];
+
 export async function GET(request: Request) {
   if (!await currentUser()) return new Response("Acceso denegado", { status: 401 });
   const bucket = process.env.BUCKET_NAME;
   const key = new URL(request.url).searchParams.get("key");
-  if (!bucket || !key || !key.startsWith("archivosMarcadi/") ||
+  if (!bucket || !key || !collections.some(name => key.startsWith(name + "/")) ||
     key.includes("..") || key.includes("\\") || key.endsWith("/")) {
     return new Response("Documento no disponible", { status: 404 });
   }
