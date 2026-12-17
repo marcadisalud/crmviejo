@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { LayoutDashboard, UsersRound, ContactRound, Store, Ticket, LogOut, Search, ArrowUpRight, Grid2X2 } from "lucide-react";
+import { LayoutDashboard, UsersRound, ContactRound, Store, Ticket, LogOut, Search, ArrowUpRight, Grid2X2, FolderOpen } from "lucide-react";
 import { logoutAction } from "@/app/actions";
 import type { ReactNode } from "react";
 
 const links = [
   { href: "/", label: "Inicio", Icon: LayoutDashboard },
   { href: "/modulos", label: "Módulos", Icon: Grid2X2 },
+  { href: "/documentos", label: "Documentos", Icon: FolderOpen },
   { href: "/contactos", label: "Contactos", Icon: ContactRound },
   { href: "/clientes", label: "Clientes", Icon: UsersRound },
   { href: "/franquicias", label: "Franquicias", Icon: Store },
