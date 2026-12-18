@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
 import { requireUser } from "@/lib/auth";
 import { notFound } from "next/navigation";
+import { allowedMenu } from "@/lib/menu";
 import { Shell } from "@/components/shell";
 
 const bucket = process.env.BUCKET_NAME;
@@ -12,11 +13,12 @@ export default async function Documents({ searchParams }: {
   searchParams: Promise<{ cursor?: string; folder?: string; q?: string }>;
 }) {
   const user = await requireUser();
-  if (!user.root) notFound();
+  if (!user.root && !(await allowedMenu(user.id)).some(item => item.men_link === "archivos.php")) notFound();
+  const visibleCollections = user.root ? collections : ["archivosMarcadi"];
   const query = await searchParams;
   const folder = query.folder && !query.folder.includes("..") && !query.folder.startsWith("/")
     ? query.folder.replace(/\\/g, "/") : "";
-  const collection = collections.find(name => folder === name || folder.startsWith(name + "/"));
+  const collection = visibleCollections.find(name => folder === name || folder.startsWith(name + "/"));
   const path = collection ? folder.replace(/\/$/, "") + "/" : "";
   const search = String(query.q ?? "").trim().slice(0, 100);
   const normalize = (value: string) => value.normalize("NFD")
@@ -64,7 +66,7 @@ export default async function Documents({ searchParams }: {
     </form>}
     {search && totalMatches > 200 && <p role="status">Hay {totalMatches} coincidencias. Escribe más letras para acotar la búsqueda.</p>}
     <div className="surface activity">
-      {!collection && collections.map(name => <Link className="module-link" key={name}
+      {!collection && visibleCollections.map(name => <Link className="module-link" key={name}
         href={"/documentos?folder="+encodeURIComponent(name)}>📁 {name}</Link>)}
       {folders.map(key => <Link className="module-link" key={key}
         href={"/documentos?folder="+encodeURIComponent(key.replace(/\/$/, ""))}>

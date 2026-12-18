@@ -6,9 +6,7 @@ import { findListing, reports } from "@/lib/listings";
 import { requireUser } from "@/lib/auth";
 import { Shell } from "@/components/shell";
 
-const routes = new Map([
-  ["clientes.php", "/clientes"], ["tickets.php", "/tickets"], ["franquicias.php", "/franquicias"],
-]);
+const routes = new Map<string, string>([["archivos.php", "/documentos"]]);
 
 function normalize(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

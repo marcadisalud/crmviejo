@@ -1,4 +1,19 @@
 {
+  "tickets.php": [{
+    "menu": 26, "listing": 29, "table": "ticket", "id": "pk_ticket",
+    "fields": ["tic_nombre", "tic_fechacreacion", "tic_resuelto", "fk_franquicia", "tic_mensajeinicial"],
+    "filters": ["C.tic_borrado=0", "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"]
+  }],
+  "franquicias.php": [{
+    "menu": 72, "listing": 126, "table": "franquicia", "id": "pk_franquicia",
+    "fields": ["fra_nombre", "fra_poblacion", "fra_email", "fra_telefono", "fra_activo"],
+    "filters": ["C.fra_borrado=0", "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.pk_franquicia)"]
+  }],
+  "clientes.php": [{
+    "menu": 104, "listing": 215, "table": "cliente", "id": "pk_cliente",
+    "fields": ["cli_nombre", "cli_apellido1", "cli_apellido2", "cli_email", "cli_telefono", "fk_franquicia"],
+    "filters": ["C.cli_borrado=0", "EXISTS (SELECT 1 FROM usuario_franquicia P WHERE P.fk_usuario=U.pk_usuario AND P.fk_franquicia=C.fk_franquicia)"]
+  }],
   "componentes.php": [
     {
       "menu": 4,
