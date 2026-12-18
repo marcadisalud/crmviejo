@@ -31,7 +31,7 @@ export async function saveListing(menuId:number, record:string, form:FormData) {
     previous.push(before);
   }
   if (!sets.length) redirect(url);
-  const where = ["U.usu_activo=1","U.usu_borrado=0","U.usu_root=1", ...spec.filters, "C."+spec.id+"=?", ...checks];
+  const where = ["U.usu_activo=1","U.usu_borrado=0", ...spec.filters, "C."+spec.id+"=?", ...checks];
   const [result] = await execute(`UPDATE ${spec.table} C JOIN usuario U ON U.pk_usuario=?
     SET ${sets.join(",")} WHERE ${where.join(" AND ")}`,[user.id,...values,record,...previous]);
   if (!("affectedRows" in result) || result.affectedRows !== 1) redirect(url+"&status=conflict");

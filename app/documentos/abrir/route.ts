@@ -6,7 +6,8 @@ const collections = ["archivosMarcadi", "archivos", "archivosDemoBenuren",
   "archivosIMED", "archivosPalex", "archivosSonoscape"];
 
 export async function GET(request: Request) {
-  if (!await currentUser()) return new Response("Acceso denegado", { status: 401 });
+  const user = await currentUser();
+  if (!user?.root) return new Response("Acceso denegado", { status: 403 });
   const bucket = process.env.BUCKET_NAME;
   const key = new URL(request.url).searchParams.get("key");
   if (!bucket || !key || !collections.some(name => key.startsWith(name + "/")) ||

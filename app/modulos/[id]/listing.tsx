@@ -32,7 +32,7 @@ export async function Listing({userId,item,query}: {userId:number;item:MenuItem;
   const record = query.record;
   const editable = editableFields(item);
   const values: (string|number)[] = [userId];
-  const where = ["U.usu_activo=1","U.usu_borrado=0","U.usu_root=1", ...filters];
+  const where = ["U.usu_activo=1","U.usu_borrado=0", ...filters];
   if (record) {
     where.push("C."+id+"=?");
     values.push(record);

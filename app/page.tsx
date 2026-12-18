@@ -1,6 +1,7 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowUpRight, ContactRound, UsersRound, Store, Ticket, Clock3 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { allowedMenu } from "@/lib/menu";
 import { rows } from "@/lib/db";
 import { Shell } from "@/components/shell";
 import type { RowDataPacket } from "mysql2";
@@ -10,6 +11,16 @@ type RecentRow = RowDataPacket & { id: number; name: string; date: string | null
 
 export default async function Dashboard() {
   const user = await requireUser();
+  if (!user.root) {
+    const menu = await allowedMenu(user.id);
+    return <Shell user={user} active="/"><div className="page-heading"><div>
+      <p className="eyebrow">Vista general</p><h1>Hola, {user.name.split(" ")[0]}</h1>
+      <p className="intro">Tus secciones disponibles según los permisos del CRM.</p>
+    </div></div><div className="surface activity"><h2>Tu espacio de trabajo</h2>
+      <p>{menu.filter(item => item.men_link).length} secciones asignadas a tu cuenta.</p>
+      <Link className="module-link" href="/modulos">Ver mis módulos</Link>
+    </div></Shell>;
+  }
   const [contacts, clients, franchises, tickets, recent] = await Promise.all([
     rows<CountRow>("SELECT COUNT(*) AS total FROM contacto WHERE conta_borrado=0"),
     rows<CountRow>("SELECT COUNT(*) AS total FROM cliente WHERE cli_borrado=0"),

@@ -1,7 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { resourceMenu } from "@/lib/resource-access";
 import { rows } from "@/lib/db";
 import { getResource } from "@/lib/resources";
 import { Shell } from "@/components/shell";
@@ -15,6 +17,15 @@ export default async function ListPage({ params, searchParams }: { params: Promi
   const resource = getResource(section);
   if (!resource) notFound();
   const user = await requireUser();
+  if (!user.root) {
+    const item = await resourceMenu(user.id, section as keyof typeof import("@/lib/resources").resources);
+    if (!item) notFound();
+    const query = await searchParams;
+    const target = new URLSearchParams();
+    if (query.q) target.set("q", query.q.slice(0, 100));
+    if (query.page) target.set("page", query.page);
+    redirect(`/modulos/${item.pk_menu}${target.size ? "?" + target : ""}`);
+  }
   const query = await searchParams;
   const search = (query.q || "").trim().slice(0, 100);
   const page = Math.max(1, Number.parseInt(query.page || "1", 10) || 1);

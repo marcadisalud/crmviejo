@@ -1,7 +1,9 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, Phone, MapPin, CalendarDays } from "lucide-react";
 import { requireUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { resourceMenu } from "@/lib/resource-access";
 import { rows } from "@/lib/db";
 import { getResource } from "@/lib/resources";
 import { saveRecord } from "@/app/actions";
@@ -16,6 +18,11 @@ export default async function DetailPage({ params, searchParams }: { params: Pro
   const id = Number(rawId);
   if (!resource || !Number.isSafeInteger(id) || id < 1) notFound();
   const user = await requireUser();
+  if (!user.root) {
+    const item = await resourceMenu(user.id, section as keyof typeof import("@/lib/resources").resources);
+    if (!item) notFound();
+    redirect(`/modulos/${item.pk_menu}?record=${encodeURIComponent(rawId)}`);
+  }
   const result = await rows<Item>(`SELECT ${resource.id} AS id, ${resource.name} AS name, ${resource.email || "NULL"} AS email, ${resource.phone || "NULL"} AS phone, ${resource.place || "NULL"} AS place, ${resource.date} AS date, ${resource.note} AS note FROM ${resource.table} WHERE ${resource.id}=? AND ${resource.where} LIMIT 1`, [id]);
   const item = result[0];
   if (!item) notFound();

@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -22,7 +22,8 @@ export async function logoutAction() {
 }
 
 export async function saveRecord(form: FormData) {
-  await requireUser();
+  const user = await requireUser();
+  if (!user.root) throw new Error("Acceso denegado");
   const section = String(form.get("section") || "");
   const resource = getResource(section);
   const id = Number(form.get("id"));

@@ -4,7 +4,7 @@ import { rows } from "@/lib/db";
 import type { MenuItem } from "@/lib/menu";
 
 const scope = `JOIN usuario_franquicia F ON F.fk_franquicia=C.fk_franquicia
-  JOIN usuario U ON U.pk_usuario=F.fk_usuario AND U.usu_activo=1 AND U.usu_root=1 AND U.usu_borrado=0
+  JOIN usuario U ON U.pk_usuario=F.fk_usuario AND U.usu_activo=1 AND U.usu_borrado=0
   WHERE U.pk_usuario=?`;
 
 type Props = {item:MenuItem;userId:number;query:{year?:string;page?:string}};

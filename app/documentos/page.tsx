@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ListObjectsV2Command, S3Client } from "@aws-sdk/client-s3";
 import { requireUser } from "@/lib/auth";
+import { notFound } from "next/navigation";
 import { Shell } from "@/components/shell";
 
 const bucket = process.env.BUCKET_NAME;
@@ -11,6 +12,7 @@ export default async function Documents({ searchParams }: {
   searchParams: Promise<{ cursor?: string; folder?: string; q?: string }>;
 }) {
   const user = await requireUser();
+  if (!user.root) notFound();
   const query = await searchParams;
   const folder = query.folder && !query.folder.includes("..") && !query.folder.startsWith("/")
     ? query.folder.replace(/\\/g, "/") : "";
