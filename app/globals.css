@@ -10,3 +10,26 @@
 .module-external{padding:32px}.module-external p{color:var(--muted);font-size:14px}.module-external .primary-button{display:inline-flex;align-items:center;gap:9px}
 .report-line { display:grid; grid-template-columns:minmax(75px,1fr) 2fr auto; align-items:center; gap:12px; padding:10px 0; font-size:14px; }
 .report-line meter { width:100%; min-width:0; height:18px; }
+
+/* Menú de trabajo basado en los permisos del CRM */
+.sidebar nav[aria-label="Secciones"]{display:block;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#45617e transparent;padding-right:3px}
+.sidebar nav[aria-label="Secciones"]>.nav-link{margin-bottom:5px}
+.menu-tree{border-top:1px solid #405672;margin-top:16px;padding-top:12px;padding-bottom:18px}
+.menu-group{margin:2px 0}
+.menu-group-label{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border-radius:10px;color:#c5d3e6;font-size:13px;font-weight:700;cursor:pointer}
+.menu-group-label::-webkit-details-marker{display:none}
+.menu-group-label:hover,.menu-group-label.selected,.menu-group[open]>.menu-group-label{background:#294468;color:#fff}
+.menu-group-label svg{flex:none;transition:transform .16s ease}
+.menu-group[open]>.menu-group-label svg{transform:rotate(180deg)}
+.menu-children{display:grid;gap:2px;margin:3px 0 9px 10px;padding-left:9px;border-left:1px solid #465d79}
+.menu-child{display:block;padding:9px 10px;border-radius:8px;color:#b9c8dc;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.menu-child:hover,.menu-child.active{background:#294468;color:#fff}
+.mobile-menu{display:none}
+@media(max-width:700px){
+  .mobile-menu{display:block;position:fixed;right:14px;bottom:72px;z-index:7;color:#fff}
+  .mobile-menu>summary{list-style:none;display:flex;align-items:center;gap:7px;background:#1d3c60;padding:10px 13px;border-radius:10px;box-shadow:0 6px 18px #172f4a35;font-size:12px;font-weight:700;cursor:pointer}
+  .mobile-menu>summary::-webkit-details-marker{display:none}
+  .mobile-menu>nav{position:fixed;left:12px;right:12px;bottom:123px;max-height:min(65vh,600px);overflow-y:auto;background:#1d3c60;border:1px solid #486582;border-radius:14px;padding:12px;box-shadow:0 16px 40px #0f233e55}
+  .mobile-menu .menu-tree{margin:0;border:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.menu-group-label svg{transition:none}}
